@@ -387,13 +387,7 @@ window.ALWAAN_PRODUCTS = [
     "desc": "Alwaan Sweets product from the supplied catalogue."
   },
   {
-    "id": 44,
-    "name": "Pizza Bun",
-    "category": "Sandwiches & Savoury",
-    "price": 140,
-    "unit": "per piece",
-    "image": "assets/catalogue-p22-2.jpg",
-    "desc": "Alwaan Sweets product from the supplied catalogue."
+    
   },
   {
     "id": 45,
