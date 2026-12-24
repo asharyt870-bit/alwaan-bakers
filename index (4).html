@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#351b39">
+  <meta name="description" content="Discover cakes, sweets and fresh bakery favourites from Alwaan Sweets, Karachi.">
+  <title>Alwaan Sweets | Cakes, Bakery & Everyday Treats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home"><img src="assets/alwaan-logo.jpg" alt="Alwaan Sweets logo"><span><b>ALWAAN</b><small>SWEETS & BAKERY</small></span></a>
+  <button class="menu-toggle" aria-label="Open menu" id="menuToggle">☰</button>
+  <nav id="nav"><a href="#home">Home</a><a href="#shop">Our Menu</a><a href="#story">Our Story</a><a href="#visit">Visit Us</a></nav>
+  <button class="cart-button" id="openCart">Cart <span id="cartCount">0</span></button>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy"><p class="eyebrow">BAKED WITH CARE · SERVED WITH LOVE</p><h1>A little sweetness<br><em>goes a long way.</em></h1><p class="hero-text">Make every day a little more special with cakes, bakery favourites and delightful treats from Alwaan Sweets.</p><a class="primary-btn" href="#shop">Explore our menu <span>↗</span></a><div class="hero-note"><span>✦</span> Fresh favourites in Karachi</div></div>
+  <div class="hero-photo"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=90" alt="Decorated celebration cake"><div class="photo-tag">MADE FOR<br><b>HAPPY MOMENTS</b></div></div>
+</section>
+<div class="marquee"><span>CAKES</span> ✦ <span>BAKERY</span> ✦ <span>SWEET MOMENTS</span> ✦ <span>FRESH FAVOURITES</span> ✦ <span>CAKES</span> ✦ <span>BAKERY</span></div>
+<section class="shop-section section" id="shop">
+  <div class="section-heading"><div><p class="eyebrow">A TASTE OF ALWAAN</p><h2>Find your <em>favourite.</em></h2></div><p>Explore our bakery selection and add something lovely to your basket.</p></div>
+  <div class="shop-tools"><div class="filters" id="filters"></div><label class="search"><span>⌕</span><input id="searchInput" placeholder="Search treats..." aria-label="Search products"></label></div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="story section" id="story"><div class="story-image"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=85" alt="Freshly baked bread"></div><div class="story-copy"><p class="eyebrow">A WARM WELCOME</p><h2>Good things are<br>always <em>worth sharing.</em></h2><p>From everyday bakery favourites to treats for special celebrations, Alwaan Sweets brings a little joy to your table.</p><a href="#shop" class="text-link">Discover the menu ↗</a></div></section>
+<section class="order-strip"><p class="eyebrow">YOUR TREATS, YOUR WAY</p><h2>Order online or<br><em>pick up in store.</em></h2><p>Choose Karachi delivery or collect your order from our shop.</p><a class="light-btn" href="#shop">Start your order ↗</a></section>
+<section class="visit section" id="visit"><div><p class="eyebrow">COME SAY HELLO</p><h2>Visit <em>Alwaan.</em></h2><p class="address">Plot A-130, Rafa-e-Aam Society,<br>Near UBL Bank, Karachi, Pakistan.</p><p class="muted">For orders and enquiries, contact us on WhatsApp.</p><a class="primary-btn" href="https://wa.me/923101289700" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div><div class="map-card"><div class="map-lines"></div><div class="map-pin">✦</div><div class="map-label">ALWAAN SWEETS<br><small>RAFA-E-AAM SOCIETY · KARACHI</small></div><a href="https://www.google.com/maps/search/?api=1&query=Plot+A-130%2C+Rafa-e-Aam+Society%2C+Near+UBL+Bank%2C+Karachi%2C+Pakistan" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></section>
+</main>
+<footer><a class="footer-brand" href="#home">ALWAAN <span>SWEETS</span></a><p>Sweet moments begin here.</p><div><a href="https://www.instagram.com/alwaan.sweets/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/923101289700" target="_blank" rel="noopener">WhatsApp ↗</a></div><small>© <span id="year"></span> Alwaan Sweets. All rights reserved.</small></footer>
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your basket</h2></div><button id="closeCart" class="close-btn" aria-label="Close cart">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div class="total"><span>Subtotal</span><b id="cartTotal">Rs 0</b></div><button class="primary-btn full" id="checkoutBtn">Continue to checkout ↗</button><p class="tiny">Your order will be confirmed with Alwaan Sweets on WhatsApp.</p></div></aside>
+<div class="modal" id="checkoutModal"><div class="modal-card"><button class="close-btn modal-close" id="closeCheckout">×</button><p class="eyebrow">ALWAAN SWEETS</p><h2>Complete your <em>order.</em></h2><form id="checkoutForm"><label>Your name<input name="name" required placeholder="Full name"></label><label>Phone number<input name="phone" required inputmode="tel" placeholder="03xx xxxxxxx"></label><label>Order method<select name="method" required><option value="Home delivery in Karachi">Home delivery in Karachi</option><option value="Shop pickup">Shop pickup</option></select></label><label>Address / notes<textarea name="address" rows="3" placeholder="Delivery address or any order notes"></textarea></label><button class="primary-btn full" type="submit">Send order on WhatsApp ↗</button></form><p class="tiny">This sends your basket and details to WhatsApp so the shop can confirm availability, delivery charges and payment.</p></div></div>
+<script src="products.js"></script><script src="script.js"></script>
+</body></html>
