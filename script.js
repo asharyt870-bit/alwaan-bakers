@@ -1,3 +1,4 @@
+
 const allProducts = window.ALWAAN_PRODUCTS || [];
 
 const hiddenProductIds = [37, 38, 39];
@@ -9,18 +10,37 @@ const products = allProducts.filter(
 const categoryName = category =>
   category === "Pastries" ? "Patties" : category;
 
-const money = n => "Rs " + Number(n).toLocaleString("en-PK");
+const money = n =>
+  "Rs " + Number(n).toLocaleString("en-PK");
 
 let cart = JSON.parse(localStorage.getItem("alwaanCart") || "[]");
 let activeCategory = "All";
+let selectedProduct = null;
 
 const grid = document.getElementById("productGrid");
 const filters = document.getElementById("filters");
 const search = document.getElementById("searchInput");
 
+const drawer = document.getElementById("cartDrawer");
+const overlay = document.getElementById("overlay");
+
+const productModal = document.getElementById("productModal");
+
 function save() {
   localStorage.setItem("alwaanCart", JSON.stringify(cart));
   renderCart();
+}
+
+function addToCart(id) {
+  const item = cart.find(x => Number(x.id) === Number(id));
+
+  if (item) {
+    item.qty++;
+  } else {
+    cart.push({ id: Number(id), qty: 1 });
+  }
+
+  save();
 }
 
 function renderFilters() {
@@ -45,6 +65,58 @@ function renderFilters() {
   });
 }
 
+function openProduct(id) {
+  const p = products.find(x => Number(x.id) === Number(id));
+
+  if (!p) return;
+
+  selectedProduct = p;
+
+  document.getElementById("detailImage").src = p.image;
+  document.getElementById("detailImage").alt = p.name;
+
+  document.getElementById("detailCategory").textContent =
+    categoryName(p.category);
+
+  document.getElementById("detailName").textContent = p.name;
+
+  document.getElementById("detailPrice").textContent =
+    p.price === null
+      ? "Price on request"
+      : money(p.price) + " " + p.unit;
+
+  document.getElementById("detailDescription").textContent =
+    p.desc || `Discover our ${p.name} from Alwaan Sweets. Freshly prepared with care and perfect for enjoying with family and friends.`;
+
+  const message = `Assalam-o-Alaikum Alwaan Sweets! I want to enquire about ${p.name}. Please share more details.`;
+
+  document.getElementById("detailWhatsApp").href =
+    "https://wa.me/923101289700?text=" + encodeURIComponent(message);
+
+  productModal.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeProduct() {
+  productModal.classList.remove("show");
+  document.body.style.overflow = "";
+  selectedProduct = null;
+}
+
+document.getElementById("closeProduct").onclick = closeProduct;
+
+productModal.addEventListener("click", e => {
+  if (e.target === productModal) closeProduct();
+});
+
+document.getElementById("detailAdd").onclick = () => {
+  if (!selectedProduct) return;
+
+  addToCart(selectedProduct.id);
+  closeProduct();
+  openCart();
+};
+
 function renderProducts() {
   const q = search.value.trim().toLowerCase();
 
@@ -57,11 +129,13 @@ function renderProducts() {
   grid.innerHTML = list.length
     ? list.map(p => `
       <article class="product-card">
-        <div class="product-image">
+
+        <div class="product-image" data-detail="${p.id}">
           <img loading="lazy" src="${p.image}" alt="${p.name}">
         </div>
 
         <div class="product-info">
+
           <span class="product-cat">
             ${categoryName(p.category)}
           </span>
@@ -70,36 +144,36 @@ function renderProducts() {
             data-add="${p.id}"
             aria-label="Add ${p.name} to cart">+</button>
 
-          <h3>${p.name}</h3>
+          <h3 data-detail="${p.id}">${p.name}</h3>
 
           <span class="product-price">
             ${p.price === null ? "Price on request" : money(p.price)}
             <small>${p.unit}</small>
           </span>
+
         </div>
       </article>
     `).join("")
     : `<p class="empty">No treats found. Try another search.</p>`;
 
+  grid.querySelectorAll("[data-detail]").forEach(element => {
+    element.onclick = () => {
+      openProduct(element.dataset.detail);
+    };
+  });
+
   grid.querySelectorAll("[data-add]").forEach(button => {
     button.onclick = () => {
-      const id = Number(button.dataset.add);
-      const item = cart.find(x => x.id === id);
-
-      if (item) {
-        item.qty++;
-      } else {
-        cart.push({ id, qty: 1 });
-      }
-
-      save();
+      addToCart(button.dataset.add);
       openCart();
     };
   });
 }
 
 function renderCart() {
-  cart = cart.filter(x => products.some(p => p.id === x.id));
+  cart = cart.filter(x =>
+    products.some(p => Number(p.id) === Number(x.id))
+  );
 
   const count = cart.reduce((s, x) => s + x.qty, 0);
 
@@ -109,7 +183,9 @@ function renderCart() {
 
   items.innerHTML = cart.length
     ? cart.map(x => {
-      const p = products.find(y => y.id === x.id);
+      const p = products.find(y =>
+        Number(y.id) === Number(x.id)
+      );
 
       return `
         <div class="cart-row">
@@ -142,7 +218,7 @@ function renderCart() {
 
   items.querySelectorAll("[data-inc]").forEach(button => {
     button.onclick = () => {
-      cart.find(x => x.id === Number(button.dataset.inc)).qty++;
+      cart.find(x => Number(x.id) === Number(button.dataset.inc)).qty++;
       save();
     };
   });
@@ -150,12 +226,12 @@ function renderCart() {
   items.querySelectorAll("[data-dec]").forEach(button => {
     button.onclick = () => {
       const id = Number(button.dataset.dec);
-      const item = cart.find(x => x.id === id);
+      const item = cart.find(x => Number(x.id) === id);
 
       item.qty--;
 
       if (item.qty <= 0) {
-        cart = cart.filter(x => x.id !== id);
+        cart = cart.filter(x => Number(x.id) !== id);
       }
 
       save();
@@ -163,7 +239,7 @@ function renderCart() {
   });
 
   const total = cart.reduce((s, x) => {
-    const p = products.find(y => y.id === x.id);
+    const p = products.find(y => Number(y.id) === Number(x.id));
     return s + (p.price || 0) * x.qty;
   }, 0);
 
@@ -171,9 +247,6 @@ function renderCart() {
 
   localStorage.setItem("alwaanCart", JSON.stringify(cart));
 }
-
-const drawer = document.getElementById("cartDrawer");
-const overlay = document.getElementById("overlay");
 
 function openCart() {
   drawer.classList.add("open");
@@ -215,7 +288,7 @@ document.getElementById("checkoutForm").onsubmit = e => {
   const address = d.get("address");
 
   const lines = cart.map(x => {
-    const p = products.find(y => y.id === x.id);
+    const p = products.find(y => Number(y.id) === Number(x.id));
 
     return `• ${p.name} x ${x.qty} — ${
       p.price === null
@@ -225,7 +298,7 @@ document.getElementById("checkoutForm").onsubmit = e => {
   });
 
   const total = cart.reduce((s, x) => {
-    const p = products.find(y => y.id === x.id);
+    const p = products.find(y => Number(y.id) === Number(x.id));
     return s + (p.price || 0) * x.qty;
   }, 0);
 
