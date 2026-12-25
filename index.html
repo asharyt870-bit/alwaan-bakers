@@ -1,28 +1,22 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#351b39">
-
-  <meta name="description"
-    content="Discover cakes, sweets and fresh bakery favourites from Alwaan Sweets, Karachi.">
-
+  <meta name="description" content="Discover cakes, sweets and fresh bakery favourites from Alwaan Sweets, Karachi.">
   <title>Alwaan Sweets | Cakes, Bakery & Everyday Treats</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-    rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header class="site-header">
-
   <a class="brand" href="#home">
     <img src="assets/alwaan-logo.jpg" alt="Alwaan Sweets logo">
     <span>
@@ -31,9 +25,7 @@
     </span>
   </a>
 
-  <button class="menu-toggle" aria-label="Open menu" id="menuToggle">
-    ☰
-  </button>
+  <button class="menu-toggle" id="menuToggle">☰</button>
 
   <nav id="nav">
     <a href="#home">Home</a>
@@ -45,216 +37,137 @@
   <button class="cart-button" id="openCart">
     Cart <span id="cartCount">0</span>
   </button>
-
 </header>
 
 <main>
 
-  <section class="hero" id="home">
-
-    <div class="hero-copy">
-      <p class="eyebrow">BAKED WITH CARE · SERVED WITH LOVE</p>
-
-      <h1>
-        A little sweetness<br>
-        <em>goes a long way.</em>
-      </h1>
-
-      <p class="hero-text">
-        Make every day a little more special with cakes, bakery favourites
-        and delightful treats from Alwaan Sweets.
-      </p>
-
-      <a class="primary-btn" href="#shop">
-        Explore our menu <span>↗️</span>
-      </a>
-
-      <div class="hero-note">
-        <span>✦</span> Fresh favourites in Karachi
-      </div>
-    </div>
-
-    <div class="hero-photo">
-      <img
-        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=90"
-        alt="Decorated celebration cake">
-
-      <div class="photo-tag">
-        MADE FOR<br>
-        <b>HAPPY MOMENTS</b>
-      </div>
-    </div>
-
-  </section>
-
-  <div class="marquee">
-    <span>CAKES</span> ✦
-    <span>BAKERY</span> ✦
-    <span>SWEET MOMENTS</span> ✦
-    <span>FRESH FAVOURITES</span> ✦
-    <span>CAKES</span> ✦
-    <span>BAKERY</span>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow">BAKED WITH CARE · SERVED WITH LOVE</p>
+    <h1>A little sweetness<br><em>goes a long way.</em></h1>
+    <p class="hero-text">
+      Make every day a little more special with cakes, bakery favourites
+      and delightful treats from Alwaan Sweets.
+    </p>
+    <a class="primary-btn" href="#shop">Explore our menu ↗</a>
+    <div class="hero-note">✦ Fresh favourites in Karachi</div>
   </div>
 
-  <section class="shop-section section" id="shop">
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=90" alt="Celebration cake">
+    <div class="photo-tag">MADE FOR<br><b>HAPPY MOMENTS</b></div>
+  </div>
+</section>
 
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">A TASTE OF ALWAAN</p>
-        <h2>Find your <em>favourite.</em></h2>
-      </div>
+<div class="marquee">
+  <span>CAKES</span> ✦ <span>BAKERY</span> ✦
+  <span>SWEET MOMENTS</span> ✦
+  <span>FRESH FAVOURITES</span> ✦
+  <span>CAKES</span> ✦ <span>BAKERY</span>
+</div>
 
-      <p>
-        Explore our bakery selection and add something lovely to your basket.
-      </p>
-    </div>
-
-    <div class="shop-tools">
-      <div class="filters" id="filters"></div>
-
-      <label class="search">
-        <span>⌕</span>
-        <input
-          id="searchInput"
-          placeholder="Search treats..."
-          aria-label="Search products">
-      </label>
-    </div>
-
-    <div class="product-grid" id="productGrid"></div>
-
-  </section>
-
-  <section class="story section" id="story">
-
-    <div class="story-image">
-      <img
-        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=85"
-        alt="Freshly baked bread">
-    </div>
-
-    <div class="story-copy">
-      <p class="eyebrow">A WARM WELCOME</p>
-
-      <h2>
-        Good things are<br>
-        always <em>worth sharing.</em>
-      </h2>
-
-      <p>
-        From everyday bakery favourites to treats for special celebrations,
-        Alwaan Sweets brings a little joy to your table.
-      </p>
-
-      <a href="#shop" class="text-link">
-        Discover the menu ↗️
-      </a>
-    </div>
-
-  </section>
-
-  <section class="order-strip">
-    <p class="eyebrow">YOUR TREATS, YOUR WAY</p>
-
-    <h2>
-      Order online or<br>
-      <em>pick up in store.</em>
-    </h2>
-
-    <p>
-      Choose Karachi delivery or collect your order from our shop.
-    </p>
-
-    <a class="light-btn" href="#shop">
-      Start your order ↗️
-    </a>
-  </section>
-
-  <section class="visit section" id="visit">
-
+<section class="shop-section section" id="shop">
+  <div class="section-heading">
     <div>
-      <p class="eyebrow">COME SAY HELLO</p>
-
-      <h2>Visit <em>Alwaan.</em></h2>
-
-      <p class="address">
-        Plot A-130, Rafa-e-Aam Society,<br>
-        Near UBL Bank, Karachi, Pakistan.
-      </p>
-
-      <p class="muted">
-        For orders and enquiries, contact us on WhatsApp.
-      </p>
-
-      <a
-        class="primary-btn"
-        href="https://wa.me/923101289700"
-        target="_blank"
-        rel="noopener">
-        Chat on WhatsApp ↗️
-      </a>
+      <p class="eyebrow">A TASTE OF ALWAAN</p>
+      <h2>Find your <em>favourite.</em></h2>
     </div>
+    <p>Explore our bakery selection and add something lovely to your basket.</p>
+  </div>
 
-    <div class="map-card">
-      <div class="map-lines"></div>
-      <div class="map-pin">✦</div>
+  <div class="shop-tools">
+    <div class="filters" id="filters"></div>
+    <label class="search">
+      <span>⌕</span>
+      <input id="searchInput" placeholder="Search treats..." aria-label="Search products">
+    </label>
+  </div>
 
-      <div class="map-label">
-        ALWAAN SWEETS<br>
-        <small>RAFA-E-AAM SOCIETY · KARACHI</small>
-      </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
 
-      <a
-        href="https://www.google.com/maps/search/?api=1&query=Plot+A-130%2C+Rafa-e-Aam+Society%2C+Near+UBL+Bank%2C+Karachi%2C+Pakistan"
-        target="_blank"
-        rel="noopener">
-        Open in Google Maps ↗️
-      </a>
+<section class="story section" id="story">
+  <div class="story-image">
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=85" alt="Freshly baked bread">
+  </div>
+  <div class="story-copy">
+    <p class="eyebrow">A WARM WELCOME</p>
+    <h2>Good things are<br>always <em>worth sharing.</em></h2>
+    <p>From everyday bakery favourites to treats for special celebrations, Alwaan Sweets brings a little joy to your table.</p>
+    <a href="#shop" class="text-link">Discover the menu ↗</a>
+  </div>
+</section>
+
+<section class="order-strip">
+  <p class="eyebrow">YOUR TREATS, YOUR WAY</p>
+  <h2>Order online or<br><em>pick up in store.</em></h2>
+  <p>Choose Karachi delivery or collect your order from our shop.</p>
+  <a class="light-btn" href="#shop">Start your order ↗</a>
+</section>
+
+<section class="visit section" id="visit">
+  <div>
+    <p class="eyebrow">COME SAY HELLO</p>
+    <h2>Visit <em>Alwaan.</em></h2>
+    <p class="address">
+      Plot A-130, Rafa-e-Aam Society,<br>
+      Near UBL Bank, Karachi, Pakistan.
+    </p>
+    <p class="muted">For orders and enquiries, contact us on WhatsApp.</p>
+    <a class="primary-btn" href="https://wa.me/923101289700" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+  </div>
+
+  <div class="map-card">
+    <div class="map-lines"></div>
+    <div class="map-pin">✦</div>
+    <div class="map-label">
+      ALWAAN SWEETS<br>
+      <small>RAFA-E-AAM SOCIETY · KARACHI</small>
     </div>
-
-  </section>
+    <a href="https://www.google.com/maps/search/?api=1&query=Plot+A-130%2C+Rafa-e-Aam+Society%2C+Near+UBL+Bank%2C+Karachi%2C+Pakistan" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+  </div>
+</section>
 
 </main>
 
 <footer>
-
-  <a class="footer-brand" href="#home">
-    ALWAAN <span>SWEETS</span>
-  </a>
-
+  <a class="footer-brand" href="#home">ALWAAN <span>SWEETS</span></a>
   <p>Sweet moments begin here.</p>
-
   <div>
-    <a href="https://www.instagram.com/alwaan.sweets/"
-      target="_blank" rel="noopener">
-      Instagram ↗️
-    </a>
-
-    <a href="https://wa.me/923101289700"
-      target="_blank" rel="noopener">
-      WhatsApp ↗️
-    </a>
+    <a href="https://www.instagram.com/alwaan.sweets/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://wa.me/923101289700" target="_blank" rel="noopener">WhatsApp ↗</a>
   </div>
-
-  <small>
-    ©️ <span id="year"></span> Alwaan Sweets. All rights reserved.
-  </small>
-
+  <small>© <span id="year"></span> Alwaan Sweets. All rights reserved.</small>
 </footer>
 
+<!-- PRODUCT DETAILS -->
+<div class="product-modal" id="productModal">
+  <div class="product-detail-card">
+    <button class="close-btn" id="closeProduct" aria-label="Close">×</button>
+    <div class="detail-image">
+      <img id="detailImage" src="" alt="">
+    </div>
+    <div class="detail-content">
+      <p class="eyebrow" id="detailCategory"></p>
+      <h2 id="detailName"></h2>
+      <p class="detail-price" id="detailPrice"></p>
+      <p class="detail-description" id="detailDescription"></p>
+      <button class="primary-btn full" id="detailAdd">Add to Cart +</button>
+      <a class="detail-whatsapp" id="detailWhatsApp" href="#" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- CART OVERLAY -->
 <div class="overlay" id="overlay"></div>
 
 <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
-
   <div class="drawer-head">
     <div>
       <p class="eyebrow">YOUR SELECTION</p>
       <h2>Your basket</h2>
     </div>
-
-    <button id="closeCart" class="close-btn" aria-label="Close cart">
-      ×
-    </button>
+    <button id="closeCart" class="close-btn">×</button>
   </div>
 
   <div id="cartItems" class="cart-items"></div>
@@ -264,75 +177,54 @@
       <span>Subtotal</span>
       <b id="cartTotal">Rs 0</b>
     </div>
-
-    <button class="primary-btn full" id="checkoutBtn">
-      Continue to checkout ↗️
-    </button>
-
-    <p class="tiny">
-      Your order will be confirmed with Alwaan Sweets on WhatsApp.
-    </p>
+    <button class="primary-btn full" id="checkoutBtn">Continue to checkout ↗</button>
+    <p class="tiny">Your order will be confirmed with Alwaan Sweets on WhatsApp.</p>
   </div>
-
 </aside>
 
+<!-- CHECKOUT -->
 <div class="modal" id="checkoutModal">
-
   <div class="modal-card">
-
-    <button class="close-btn modal-close" id="closeCheckout">
-      ×
-    </button>
-
+    <button class="close-btn modal-close" id="closeCheckout">×</button>
     <p class="eyebrow">ALWAAN SWEETS</p>
-
     <h2>Complete your <em>order.</em></h2>
 
     <form id="checkoutForm">
-
-      <label>
-        Your name
+      <label>Your name
         <input name="name" required placeholder="Full name">
       </label>
 
-      <label>
-        Phone number
-        <input name="phone" required inputmode="tel"
-          placeholder="03xx xxxxxxx">
+      <label>Phone number
+        <input name="phone" required inputmode="tel" placeholder="03xx xxxxxxx">
       </label>
 
-      <label>
-        Order method
+      <label>Order method
         <select name="method" required>
-          <option value="Home delivery in Karachi">
-            Home delivery in Karachi
-          </option>
-          <option value="Shop pickup">
-            Shop pickup
-          </option>
+          <option value="Home delivery in Karachi">Home delivery in Karachi</option>
+          <option value="Shop pickup">Shop pickup</option>
         </select>
       </label>
 
-      <label>
-        Address / notes
-        <textarea name="address" rows="3"
-          placeholder="Delivery address or any order notes"></textarea>
+      <label>Address / notes
+        <textarea name="address" rows="3" placeholder="Delivery address or order notes"></textarea>
       </label>
 
-      <button class="primary-btn full" type="submit">
-        Send order on WhatsApp ↗️
-      </button>
-
+      <button class="primary-btn full" type="submit">Send order on WhatsApp ↗</button>
     </form>
 
-    <p class="tiny">
-      This sends your basket and details to WhatsApp so the shop can
-      confirm availability, delivery charges and payment.
-    </p>
-
+    <p class="tiny">This sends your basket and details to WhatsApp so the shop can confirm availability, delivery charges and payment.</p>
   </div>
-
 </div>
+
+<!-- FLOATING WHATSAPP -->
+<a class="floating-whatsapp"
+   href="https://wa.me/923101289700?text=Assalam-o-Alaikum%20Alwaan%20Sweets%2C%20I%20want%20to%20enquire%20about%20your%20products."
+   target="_blank" rel="noopener"
+   aria-label="Chat with Alwaan Sweets on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M16 .8A15 15 0 0 0 3.1 23.5L1 31l7.7-2A15.1 15.1 0 1 0 16 .8zm0 27.5a12.4 12.4 0 0 1-6.3-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.5 12.5 0 1 1 16 28.3zm6.9-9.4c-.4-.2-2.1-1-2.5-1.1-.3-.1-.6-.2-.8.2-.3.4-1 1.1-1.2 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5z"/>
+  </svg>
+</a>
 
 <script src="products.js"></script>
 <script src="script.js"></script>
