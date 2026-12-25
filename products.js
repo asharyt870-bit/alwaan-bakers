@@ -1,7 +1,7 @@
 window.ALWAAN_PRODUCTS = [
   {
     "id": 1,
-    "name": "Cake 01",
+    "name": "Black Forest",
     "category": "Cakes",
     "price": 1450,
     "unit": "per cake",
