@@ -1,4 +1,3 @@
-
 const allProducts = window.ALWAAN_PRODUCTS || [];
 
 const hiddenProductIds = [37, 38, 39];
@@ -275,10 +274,24 @@ document.getElementById("closeCheckout").onclick = () => {
   document.getElementById("checkoutModal").classList.remove("show");
 };
 
-document.getElementById("checkoutForm").onsubmit = e => {
+
+// SUPABASE ORDER CHECKOUT
+
+document.getElementById("checkoutForm").onsubmit = async e => {
   e.preventDefault();
 
-  if (!cart.length) return;
+  if (!cart.length) {
+    alert("Please add a product first.");
+    return;
+  }
+
+  const supabase = window.supabaseClient;
+
+  if (!supabase) {
+    alert("Database connection nahi hui. Please try again.");
+    console.error("Supabase client not found.");
+    return;
+  }
 
   const d = new FormData(e.target);
 
@@ -286,6 +299,23 @@ document.getElementById("checkoutForm").onsubmit = e => {
   const phone = d.get("phone");
   const method = d.get("method");
   const address = d.get("address");
+
+  const orderItems = cart.map(x => {
+    const p = products.find(y => Number(y.id) === Number(x.id));
+
+    return {
+      id: p.id,
+      name: p.name,
+      qty: x.qty,
+      price: p.price,
+      unit: p.unit
+    };
+  });
+
+  const total = cart.reduce((s, x) => {
+    const p = products.find(y => Number(y.id) === Number(x.id));
+    return s + (p.price || 0) * x.qty;
+  }, 0);
 
   const lines = cart.map(x => {
     const p = products.find(y => Number(y.id) === Number(x.id));
@@ -296,11 +326,6 @@ document.getElementById("checkoutForm").onsubmit = e => {
         : money(p.price * x.qty)
     } (${p.unit})`;
   });
-
-  const total = cart.reduce((s, x) => {
-    const p = products.find(y => Number(y.id) === Number(x.id));
-    return s + (p.price || 0) * x.qty;
-  }, 0);
 
   const msg = `Assalam-o-Alaikum Alwaan Sweets! I would like to place an order:
 
@@ -315,11 +340,50 @@ Address / notes: ${address || "Not provided"}
 
 Please confirm availability, delivery charges and payment details.`;
 
-  window.open(
-    "https://wa.me/923101289700?text=" + encodeURIComponent(msg),
-    "_blank"
-  );
+  // Open a blank tab now so the browser does not block WhatsApp later.
+  const whatsappWindow = window.open("about:blank", "_blank");
+
+  try {
+    const { data, error } = await supabase
+      .from("orders")
+      .insert([{
+        customer_name: name,
+        phone: phone,
+        method: method,
+        address: address || "",
+        items: orderItems,
+        total: total,
+        status: "Pending"
+      }])
+      .select();
+
+    if (error) throw error;
+
+    console.log("Order saved in Supabase:", data);
+
+    const whatsappURL =
+      "https://wa.me/923101289700?text=" + encodeURIComponent(msg);
+
+    if (whatsappWindow) {
+      whatsappWindow.location.href = whatsappURL;
+    } else {
+      window.location.href = whatsappURL;
+    }
+
+  } catch (error) {
+    console.error("Order saving failed:", error);
+
+    if (whatsappWindow) {
+      whatsappWindow.close();
+    }
+
+    alert(
+      "Order database mein save nahi hua. Please try again. Error: " +
+      (error.message || "Unknown error")
+    );
+  }
 };
+
 
 document.getElementById("menuToggle").onclick = () => {
   document.getElementById("nav").classList.toggle("show");
