@@ -118,7 +118,13 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase.js"></script>
-  <script src="admin.js?v=4"></script>
+  <script>
+window.onerror = function(message, source, line) {
+  alert("JAVASCRIPT ERROR: " + message + " | Line: " + line);
+};
+</script>
+
+<script src="./admin.js?v=5"></script>
 
 </body>
 </html>
