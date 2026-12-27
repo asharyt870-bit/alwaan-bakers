@@ -15,6 +15,7 @@ const money = n =>
 let cart = JSON.parse(localStorage.getItem("alwaanCart") || "[]");
 let activeCategory = "All";
 let selectedProduct = null;
+let orderSubmitting = false;
 
 const grid = document.getElementById("productGrid");
 const filters = document.getElementById("filters");
@@ -280,6 +281,8 @@ document.getElementById("closeCheckout").onclick = () => {
 document.getElementById("checkoutForm").onsubmit = async e => {
   e.preventDefault();
 
+  if (orderSubmitting) return;
+
   if (!cart.length) {
     alert("Please add a product first.");
     return;
@@ -293,41 +296,52 @@ document.getElementById("checkoutForm").onsubmit = async e => {
     return;
   }
 
-  const d = new FormData(e.target);
+  const form = e.target;
+  const submitButton = form.querySelector('[type="submit"]');
 
-  const name = d.get("name");
-  const phone = d.get("phone");
-  const method = d.get("method");
-  const address = d.get("address");
+  orderSubmitting = true;
 
-  const orderItems = cart.map(x => {
-    const p = products.find(y => Number(y.id) === Number(x.id));
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "Please wait...";
+  }
 
-    return {
-      id: p.id,
-      name: p.name,
-      qty: x.qty,
-      price: p.price,
-      unit: p.unit
-    };
-  });
+  try {
+    const d = new FormData(form);
 
-  const total = cart.reduce((s, x) => {
-    const p = products.find(y => Number(y.id) === Number(x.id));
-    return s + (p.price || 0) * x.qty;
-  }, 0);
+    const name = d.get("name");
+    const phone = d.get("phone");
+    const method = d.get("method");
+    const address = d.get("address");
 
-  const lines = cart.map(x => {
-    const p = products.find(y => Number(y.id) === Number(x.id));
+    const orderItems = cart.map(x => {
+      const p = products.find(y => Number(y.id) === Number(x.id));
 
-    return `• ${p.name} x ${x.qty} — ${
-      p.price === null
-        ? "Price on request"
-        : money(p.price * x.qty)
-    } (${p.unit})`;
-  });
+      return {
+        id: p.id,
+        name: p.name,
+        qty: x.qty,
+        price: p.price,
+        unit: p.unit
+      };
+    });
 
-  const msg = `Assalam-o-Alaikum Alwaan Sweets! I would like to place an order:
+    const total = cart.reduce((s, x) => {
+      const p = products.find(y => Number(y.id) === Number(x.id));
+      return s + (p.price || 0) * x.qty;
+    }, 0);
+
+    const lines = cart.map(x => {
+      const p = products.find(y => Number(y.id) === Number(x.id));
+
+      return `• ${p.name} x ${x.qty} — ${
+        p.price === null
+          ? "Price on request"
+          : money(p.price * x.qty)
+      } (${p.unit})`;
+    });
+
+    const msg = `Assalam-o-Alaikum Alwaan Sweets! I would like to place an order:
 
 ${lines.join("\n")}
 
@@ -340,11 +354,8 @@ Address / notes: ${address || "Not provided"}
 
 Please confirm availability, delivery charges and payment details.`;
 
-  // Open a blank tab now so the browser does not block WhatsApp later.
-  const whatsappWindow = window.open("about:blank", "_blank");
-
-  try {
-    const { data, error } = await supabase
+    // Save order in Supabase. No SELECT permission is required.
+    const { error } = await supabase
       .from("orders")
       .insert([{
         customer_name: name,
@@ -354,33 +365,42 @@ Please confirm availability, delivery charges and payment details.`;
         items: orderItems,
         total: total,
         status: "Pending"
-      }])
-      .select();
+      }]);
 
-    if (error) throw error;
+    if (error) {
+      throw error;
+    }
 
-    console.log("Order saved in Supabase:", data);
+    // Clear cart only after successful database save.
+    cart = [];
+    save();
 
+    document.getElementById("checkoutModal").classList.remove("show");
+    closeCart();
+
+    alert("Order successfully saved! WhatsApp is opening now.");
+
+    // Open WhatsApp in the same tab. No about:blank window.
     const whatsappURL =
       "https://wa.me/923101289700?text=" + encodeURIComponent(msg);
 
-    if (whatsappWindow) {
-      whatsappWindow.location.href = whatsappURL;
-    } else {
-      window.location.href = whatsappURL;
-    }
+    window.location.href = whatsappURL;
 
   } catch (error) {
     console.error("Order saving failed:", error);
 
-    if (whatsappWindow) {
-      whatsappWindow.close();
-    }
-
     alert(
-      "Order database mein save nahi hua. Please try again. Error: " +
-      (error.message || "Unknown error")
+      "Order save nahi hua!\n\nError: " +
+      (error.message || JSON.stringify(error))
     );
+
+  } finally {
+    orderSubmitting = false;
+
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = "Place Order";
+    }
   }
 };
 
