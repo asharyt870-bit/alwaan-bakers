@@ -1,5 +1,4 @@
 const allProducts = window.ALWAAN_PRODUCTS || [];
-
 const hiddenProductIds = [37, 38, 39];
 
 const products = allProducts.filter(
@@ -20,10 +19,8 @@ let orderSubmitting = false;
 const grid = document.getElementById("productGrid");
 const filters = document.getElementById("filters");
 const search = document.getElementById("searchInput");
-
 const drawer = document.getElementById("cartDrawer");
 const overlay = document.getElementById("overlay");
-
 const productModal = document.getElementById("productModal");
 
 function save() {
@@ -34,11 +31,8 @@ function save() {
 function addToCart(id) {
   const item = cart.find(x => Number(x.id) === Number(id));
 
-  if (item) {
-    item.qty++;
-  } else {
-    cart.push({ id: Number(id), qty: 1 });
-  }
+  if (item) item.qty++;
+  else cart.push({ id: Number(id), qty: 1 });
 
   save();
 }
@@ -67,23 +61,17 @@ function renderFilters() {
 
 function openProduct(id) {
   const p = products.find(x => Number(x.id) === Number(id));
-
   if (!p) return;
 
   selectedProduct = p;
 
   document.getElementById("detailImage").src = p.image;
   document.getElementById("detailImage").alt = p.name;
-
-  document.getElementById("detailCategory").textContent =
-    categoryName(p.category);
-
+  document.getElementById("detailCategory").textContent = categoryName(p.category);
   document.getElementById("detailName").textContent = p.name;
 
   document.getElementById("detailPrice").textContent =
-    p.price === null
-      ? "Price on request"
-      : money(p.price) + " " + p.unit;
+    p.price === null ? "Price on request" : money(p.price) + " " + p.unit;
 
   document.getElementById("detailDescription").textContent =
     p.desc || `Discover our ${p.name} from Alwaan Sweets. Freshly prepared with care and perfect for enjoying with family and friends.`;
@@ -111,7 +99,6 @@ productModal.addEventListener("click", e => {
 
 document.getElementById("detailAdd").onclick = () => {
   if (!selectedProduct) return;
-
   addToCart(selectedProduct.id);
   closeProduct();
   openCart();
@@ -129,37 +116,25 @@ function renderProducts() {
   grid.innerHTML = list.length
     ? list.map(p => `
       <article class="product-card">
-
         <div class="product-image" data-detail="${p.id}">
           <img loading="lazy" src="${p.image}" alt="${p.name}">
         </div>
-
         <div class="product-info">
-
-          <span class="product-cat">
-            ${categoryName(p.category)}
-          </span>
-
-          <button class="add-btn"
-            data-add="${p.id}"
+          <span class="product-cat">${categoryName(p.category)}</span>
+          <button class="add-btn" data-add="${p.id}"
             aria-label="Add ${p.name} to cart">+</button>
-
           <h3 data-detail="${p.id}">${p.name}</h3>
-
           <span class="product-price">
             ${p.price === null ? "Price on request" : money(p.price)}
             <small>${p.unit}</small>
           </span>
-
         </div>
       </article>
     `).join("")
     : `<p class="empty">No treats found. Try another search.</p>`;
 
   grid.querySelectorAll("[data-detail]").forEach(element => {
-    element.onclick = () => {
-      openProduct(element.dataset.detail);
-    };
+    element.onclick = () => openProduct(element.dataset.detail);
   });
 
   grid.querySelectorAll("[data-add]").forEach(button => {
@@ -175,41 +150,29 @@ function renderCart() {
     products.some(p => Number(p.id) === Number(x.id))
   );
 
-  const count = cart.reduce((s, x) => s + x.qty, 0);
-
-  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartCount").textContent =
+    cart.reduce((s, x) => s + x.qty, 0);
 
   const items = document.getElementById("cartItems");
 
   items.innerHTML = cart.length
     ? cart.map(x => {
-      const p = products.find(y =>
-        Number(y.id) === Number(x.id)
-      );
+      const p = products.find(y => Number(y.id) === Number(x.id));
 
       return `
         <div class="cart-row">
           <img src="${p.image}" alt="${p.name}">
-
           <div>
             <b>${p.name}</b>
-
-            <small>
-              ${p.price === null ? "Price on request" : money(p.price)}
-              · ${p.unit}
-            </small>
-
+            <small>${p.price === null ? "Price on request" : money(p.price)} · ${p.unit}</small>
             <div class="qty">
               <button data-dec="${p.id}">−</button>
               <span>${x.qty}</span>
               <button data-inc="${p.id}">+</button>
             </div>
           </div>
-
           <strong>
-            ${p.price === null
-              ? "Price on request"
-              : money(p.price * x.qty)}
+            ${p.price === null ? "Price on request" : money(p.price * x.qty)}
           </strong>
         </div>
       `;
@@ -227,13 +190,11 @@ function renderCart() {
     button.onclick = () => {
       const id = Number(button.dataset.dec);
       const item = cart.find(x => Number(x.id) === id);
-
       item.qty--;
 
       if (item.qty <= 0) {
         cart = cart.filter(x => Number(x.id) !== id);
       }
-
       save();
     };
   });
@@ -244,7 +205,6 @@ function renderCart() {
   }, 0);
 
   document.getElementById("cartTotal").textContent = money(total);
-
   localStorage.setItem("alwaanCart", JSON.stringify(cart));
 }
 
@@ -267,7 +227,6 @@ document.getElementById("checkoutBtn").onclick = () => {
     alert("Please add a product first.");
     return;
   }
-
   document.getElementById("checkoutModal").classList.add("show");
 };
 
@@ -276,7 +235,7 @@ document.getElementById("closeCheckout").onclick = () => {
 };
 
 
-// SUPABASE ORDER CHECKOUT
+// SUPABASE CHECKOUT
 
 document.getElementById("checkoutForm").onsubmit = async e => {
   e.preventDefault();
@@ -291,8 +250,7 @@ document.getElementById("checkoutForm").onsubmit = async e => {
   const supabase = window.supabaseClient;
 
   if (!supabase) {
-    alert("Database connection nahi hui. Please try again.");
-    console.error("Supabase client not found.");
+    alert("Database connection nahi hui.");
     return;
   }
 
@@ -312,7 +270,7 @@ document.getElementById("checkoutForm").onsubmit = async e => {
     const name = d.get("name");
     const phone = d.get("phone");
     const method = d.get("method");
-    const address = d.get("address");
+    const address = d.get("address") || "";
 
     const orderItems = cart.map(x => {
       const p = products.find(y => Number(y.id) === Number(x.id));
@@ -326,18 +284,20 @@ document.getElementById("checkoutForm").onsubmit = async e => {
       };
     });
 
-    const total = cart.reduce((s, x) => {
+    const subtotal = cart.reduce((s, x) => {
       const p = products.find(y => Number(y.id) === Number(x.id));
       return s + (p.price || 0) * x.qty;
     }, 0);
+
+    // Delivery fee is not calculated on this website.
+    const deliveryFee = 0;
+    const total = subtotal + deliveryFee;
 
     const lines = cart.map(x => {
       const p = products.find(y => Number(y.id) === Number(x.id));
 
       return `• ${p.name} x ${x.qty} — ${
-        p.price === null
-          ? "Price on request"
-          : money(p.price * x.qty)
+        p.price === null ? "Price on request" : money(p.price * x.qty)
       } (${p.unit})`;
     });
 
@@ -345,7 +305,7 @@ document.getElementById("checkoutForm").onsubmit = async e => {
 
 ${lines.join("\n")}
 
-Subtotal: ${money(total)}
+Subtotal: ${money(subtotal)}
 
 Name: ${name}
 Phone: ${phone}
@@ -354,24 +314,22 @@ Address / notes: ${address || "Not provided"}
 
 Please confirm availability, delivery charges and payment details.`;
 
-    // Save order in Supabase. No SELECT permission is required.
     const { error } = await supabase
       .from("orders")
       .insert([{
         customer_name: name,
         phone: phone,
         method: method,
-        address: address || "",
+        address: address,
         items: orderItems,
+        subtotal: subtotal,
+        delivery_fee: deliveryFee,
         total: total,
-        status: "Pending"
+        status: "pending"
       }]);
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
-    // Clear cart only after successful database save.
     cart = [];
     save();
 
@@ -380,11 +338,8 @@ Please confirm availability, delivery charges and payment details.`;
 
     alert("Order successfully saved! WhatsApp is opening now.");
 
-    // Open WhatsApp in the same tab. No about:blank window.
-    const whatsappURL =
+    window.location.href =
       "https://wa.me/923101289700?text=" + encodeURIComponent(msg);
-
-    window.location.href = whatsappURL;
 
   } catch (error) {
     console.error("Order saving failed:", error);
