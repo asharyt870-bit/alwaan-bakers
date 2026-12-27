@@ -84,6 +84,7 @@ loginForm.addEventListener("submit", async e => {
     });
 
     if (error) throw error;
+    console.log("LOGIN RESPONSE:", data, error);
 
     if (!data.user) {
       throw new Error("User information nahi mili.");
