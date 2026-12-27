@@ -1,4 +1,6 @@
 const supabase = window.supabaseClient;
+alert("ADMIN JS LOADED");
+
 
 const OWNER_UID = "2c36350f-17b7-4175-8044-f03b78ac8911";
 
