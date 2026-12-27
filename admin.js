@@ -1,5 +1,7 @@
 const supabase = window.supabaseClient;
 
+const OWNER_UID = "2c36350f-17b7-4175-8044-f03b78ac8911";
+
 const loginView = document.getElementById("loginView");
 const dashboardView = document.getElementById("dashboardView");
 const loginForm = document.getElementById("loginForm");
@@ -59,6 +61,7 @@ loginForm.addEventListener("submit", async e => {
   loginError.textContent = "";
 
   if (!supabase) {
+    alert("Supabase connection missing! Check supabase.js");
     loginError.textContent = "Supabase connection is missing.";
     return;
   }
@@ -71,18 +74,38 @@ loginForm.addEventListener("submit", async e => {
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
-    const { error } = await supabase.auth.signInWithPassword({
+    if (!email || !password) {
+      throw new Error("Email aur password dono enter karo.");
+    }
+
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password
     });
 
     if (error) throw error;
 
+    if (!data.user) {
+      throw new Error("User information nahi mili.");
+    }
+
+    if (data.user.id !== OWNER_UID) {
+      await supabase.auth.signOut();
+      throw new Error("Access denied! Sirf website owner login kar sakta hai.");
+    }
+
     showDashboard();
     await loadOrders();
 
   } catch (error) {
+    console.error("LOGIN ERROR:", error);
+
     loginError.textContent = error.message || "Login failed.";
+
+    alert("LOGIN ERROR:\n\n" + (error.message || "Unknown error"));
+
+    showLogin();
+
   } finally {
     button.disabled = false;
     button.textContent = "Sign In";
@@ -112,10 +135,14 @@ async function loadOrders() {
       allOrders.length + " order(s) loaded.";
 
   } catch (error) {
+    console.error("ORDERS ERROR:", error);
+
     dashboardMessage.textContent =
       "Could not load orders: " + error.message;
 
     ordersBody.innerHTML = "";
+
+    alert("ORDERS ERROR:\n\n" + error.message);
   }
 }
 
@@ -269,14 +296,14 @@ document.getElementById("orderSearch").addEventListener(
   renderOrders
 );
 
-document.getElementById("refreshButton").onclick =
-  loadOrders;
+document.getElementById("refreshButton").onclick = loadOrders;
 
 
 // LOGOUT
 
 document.getElementById("logoutButton").onclick = async () => {
   await supabase.auth.signOut();
+
   allOrders = [];
   showLogin();
 };
@@ -287,21 +314,33 @@ document.getElementById("logoutButton").onclick = async () => {
 async function startDashboard() {
   if (!supabase) {
     loginError.textContent = "Supabase connection is missing.";
+    alert("Supabase connection missing! Check supabase.js");
     return;
   }
 
-  const { data, error } = await supabase.auth.getSession();
+  try {
+    const { data, error } = await supabase.auth.getSession();
 
-  if (error) {
-    showLogin();
+    if (error) throw error;
+
+    if (data.session) {
+      if (data.session.user.id !== OWNER_UID) {
+        await supabase.auth.signOut();
+        showLogin();
+        return;
+      }
+
+      showDashboard();
+      await loadOrders();
+
+    } else {
+      showLogin();
+    }
+
+  } catch (error) {
+    console.error("SESSION ERROR:", error);
     loginError.textContent = error.message;
-    return;
-  }
-
-  if (data.session) {
-    showDashboard();
-    await loadOrders();
-  } else {
+    alert("SESSION ERROR:\n\n" + error.message);
     showLogin();
   }
 }
